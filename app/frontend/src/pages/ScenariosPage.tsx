@@ -345,11 +345,11 @@ export function ScenariosPage() {
 
 function ScenarioResultChart({ data }: { data: ScenarioRunResult }) {
  const t = useChartTheme();
+ const option = useMemo(() => {
  const allDates = [...data.historical_dates, ...data.forecast_dates];
  const histSeries = data.historical_values.map((v, i) => [data.historical_dates[i], v]);
  const fcSeries = data.forecast.map((v, i) => [data.forecast_dates[i], v]);
- const option = useMemo(
- () => ({
+ return {
  backgroundColor: "transparent",
  grid: { left: 56, right: 24, top: 24, bottom: 48, containLabel: false },
  xAxis: {
@@ -373,9 +373,8 @@ function ScenarioResultChart({ data }: { data: ScenarioRunResult }) {
  { name: "Historical", type: "line", data: histSeries, lineStyle: { color: t.historical, width: 2 }, symbol: "none" },
  { name: "Scenario", type: "line", data: fcSeries, lineStyle: { color: t.accent, width: 2 }, symbol: "none" },
  ],
- }),
- [allDates, histSeries, fcSeries, t],
- );
+ };
+ }, [data, t]);
  return (
  <div className="rounded-panel border border-accent/30 bg-bg-surface p-5 space-y-3">
  <div className="flex items-center justify-between">
