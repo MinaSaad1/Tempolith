@@ -40,15 +40,15 @@ the app is running on CPU or GPU and the current model status.
 
 ## Try it with the repo's sample data
 
-1. Drop [`data.csv`](../data.csv) on the home page.
-2. Pick **Year + Month columns**. The mapper should auto-select `Year` and `Month`.
-3. Value column: `QTY`.
+1. Drop [`monthly_revenue_demo.csv`](frontend/public/samples/monthly_revenue_demo.csv)
+   on the home page (it also ships in the in-app samples picker).
+2. Date column: `month`. Series column: `series`.
+3. Value column: `revenue_usd`.
 4. Horizon: `12`.
 5. Click **Forecast**.
 
-You should see history through December 2022 and a forecast line into 2023
-with a shaded P10 - P90 band — the same shape as
-[`forecast_2023.png`](../forecast_2023.png).
+You should see six years of monthly history for the `us` and `eu` series
+and a forecast line a year ahead with a shaded P10 to P90 band.
 
 ## Backend tests
 
@@ -78,6 +78,3 @@ All settings can be overridden via environment variables with the prefix
 - **Phase B** — XReg covariates
 - **Phase C** — two-phase anomaly detection
 - **Phase D** — LoRA fine-tuning with live SSE progress
-
-See [../../../.claude/plans/thinking-in-turning-this-merry-planet.md](../../../.claude/plans/thinking-in-turning-this-merry-planet.md)
-for the full plan.

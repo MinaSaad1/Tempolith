@@ -763,127 +763,6 @@ wheels = [
 ]
 
 [[package]]
-name = "tempolith"
-version = "2.0.3"
-source = { editable = "." }
-dependencies = [
-    { name = "huggingface-hub" },
-    { name = "numpy" },
-    { name = "safetensors" },
-]
-
-[package.optional-dependencies]
-app = [
-    { name = "accelerate" },
-    { name = "fastapi" },
-    { name = "jax", version = "0.6.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
-    { name = "jax", version = "0.10.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
-    { name = "lightgbm" },
-    { name = "openpyxl" },
-    { name = "pandas" },
-    { name = "peft" },
-    { name = "pyarrow" },
-    { name = "pydantic" },
-    { name = "pydantic-settings" },
-    { name = "python-multipart" },
-    { name = "reportlab" },
-    { name = "scikit-learn" },
-    { name = "sse-starlette" },
-    { name = "statsmodels" },
-    { name = "torch" },
-    { name = "transformers" },
-    { name = "uvicorn", extra = ["standard"] },
-    { name = "xlrd" },
-]
-app-dev = [
-    { name = "black" },
-    { name = "httpx" },
-    { name = "pytest" },
-    { name = "pytest-asyncio" },
-    { name = "pytest-cov" },
-    { name = "ruff" },
-]
-connectors = [
-    { name = "keyring" },
-    { name = "psycopg", extra = ["binary"] },
-    { name = "pymssql", marker = "sys_platform != 'win32'" },
-    { name = "pymysql" },
-    { name = "pyodbc", marker = "sys_platform == 'win32'" },
-    { name = "sqlalchemy" },
-]
-cuda = [
-    { name = "torch" },
-]
-flax = [
-    { name = "einshape" },
-    { name = "flax", version = "0.10.7", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
-    { name = "flax", version = "0.12.7", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
-    { name = "jax", version = "0.6.2", source = { registry = "https://pypi.org/simple" }, extra = ["cuda"], marker = "python_full_version < '3.11'" },
-    { name = "jax", version = "0.10.0", source = { registry = "https://pypi.org/simple" }, extra = ["cuda"], marker = "python_full_version >= '3.11'" },
-    { name = "jaxtyping", version = "0.3.7", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
-    { name = "jaxtyping", version = "0.3.9", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
-    { name = "optax" },
-    { name = "orbax-checkpoint" },
-]
-torch = [
-    { name = "torch" },
-]
-xreg = [
-    { name = "jax", version = "0.6.2", source = { registry = "https://pypi.org/simple" }, extra = ["cuda"], marker = "python_full_version < '3.11'" },
-    { name = "jax", version = "0.10.0", source = { registry = "https://pypi.org/simple" }, extra = ["cuda"], marker = "python_full_version >= '3.11'" },
-    { name = "scikit-learn" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "accelerate", marker = "extra == 'app'", specifier = ">=0.29.0" },
-    { name = "black", marker = "extra == 'app-dev'", specifier = ">=24.0.0" },
-    { name = "einshape", marker = "extra == 'flax'" },
-    { name = "fastapi", marker = "extra == 'app'", specifier = ">=0.110.0" },
-    { name = "flax", marker = "extra == 'flax'" },
-    { name = "httpx", marker = "extra == 'app-dev'", specifier = ">=0.27.0" },
-    { name = "huggingface-hub", extras = ["cli"], specifier = ">=0.23.0" },
-    { name = "jax", extras = ["cpu"], marker = "extra == 'app'", specifier = ">=0.4.23" },
-    { name = "jax", extras = ["cuda"], marker = "extra == 'flax'" },
-    { name = "jax", extras = ["cuda"], marker = "extra == 'xreg'" },
-    { name = "jaxtyping", marker = "extra == 'flax'" },
-    { name = "keyring", marker = "extra == 'connectors'", specifier = ">=25" },
-    { name = "lightgbm", marker = "extra == 'app'", specifier = ">=4.0.0" },
-    { name = "numpy", specifier = ">=1.26.4" },
-    { name = "openpyxl", marker = "extra == 'app'", specifier = ">=3.1.0" },
-    { name = "optax", marker = "extra == 'flax'" },
-    { name = "orbax-checkpoint", marker = "extra == 'flax'" },
-    { name = "pandas", marker = "extra == 'app'", specifier = ">=2.1.0" },
-    { name = "peft", marker = "extra == 'app'", specifier = ">=0.10.0" },
-    { name = "psycopg", extras = ["binary"], marker = "extra == 'connectors'", specifier = ">=3.2" },
-    { name = "pyarrow", marker = "extra == 'app'", specifier = ">=17.0.0" },
-    { name = "pydantic", marker = "extra == 'app'", specifier = ">=2.6.0" },
-    { name = "pydantic-settings", marker = "extra == 'app'", specifier = ">=2.2.0" },
-    { name = "pymssql", marker = "sys_platform != 'win32' and extra == 'connectors'", specifier = ">=2.3" },
-    { name = "pymysql", marker = "extra == 'connectors'", specifier = ">=1.1" },
-    { name = "pyodbc", marker = "sys_platform == 'win32' and extra == 'connectors'", specifier = ">=5.1" },
-    { name = "pytest", marker = "extra == 'app-dev'", specifier = ">=8.0.0" },
-    { name = "pytest-asyncio", marker = "extra == 'app-dev'", specifier = ">=0.23.0" },
-    { name = "pytest-cov", marker = "extra == 'app-dev'", specifier = ">=4.1.0" },
-    { name = "python-multipart", marker = "extra == 'app'", specifier = ">=0.0.9" },
-    { name = "reportlab", marker = "extra == 'app'", specifier = ">=4.0.0" },
-    { name = "ruff", marker = "extra == 'app-dev'", specifier = ">=0.3.0" },
-    { name = "safetensors", specifier = ">=0.5.3" },
-    { name = "scikit-learn", marker = "extra == 'app'", specifier = ">=1.3.0" },
-    { name = "scikit-learn", marker = "extra == 'xreg'" },
-    { name = "sqlalchemy", marker = "extra == 'connectors'", specifier = ">=2.0,<3" },
-    { name = "sse-starlette", marker = "extra == 'app'", specifier = ">=2.0.0" },
-    { name = "statsmodels", marker = "extra == 'app'", specifier = ">=0.14.0" },
-    { name = "torch", marker = "extra == 'app'", specifier = ">=2.0.0" },
-    { name = "torch", marker = "extra == 'cuda'", specifier = ">=2.7.0", index = "https://download.pytorch.org/whl/cu128", conflict = { package = "tempolith", extra = "cuda" } },
-    { name = "torch", marker = "extra == 'torch'", specifier = ">=2.0.0" },
-    { name = "transformers", marker = "extra == 'app'", specifier = ">=4.40.0" },
-    { name = "uvicorn", extras = ["standard"], marker = "extra == 'app'", specifier = ">=0.27.0" },
-    { name = "xlrd", marker = "extra == 'app'", specifier = ">=2.0.1" },
-]
-provides-extras = ["torch", "flax", "xreg", "app", "connectors", "app-dev", "cuda"]
-
-[[package]]
 name = "fsspec"
 version = "2026.3.0"
 source = { registry = "https://pypi.org/simple" }
@@ -3530,6 +3409,127 @@ sdist = { url = "https://files.pythonhosted.org/packages/83/d3/803453b36afefb7c2
 wheels = [
     { url = "https://files.pythonhosted.org/packages/a2/09/77d55d46fd61b4a135c444fc97158ef34a095e5681d0a6c10b75bf356191/sympy-1.14.0-py3-none-any.whl", hash = "sha256:e091cc3e99d2141a0ba2847328f5479b05d94a6635cb96148ccb3f34671bd8f5", size = 6299353, upload-time = "2025-04-27T18:04:59.103Z" },
 ]
+
+[[package]]
+name = "tempolith"
+version = "2.1.0"
+source = { editable = "." }
+dependencies = [
+    { name = "huggingface-hub" },
+    { name = "numpy" },
+    { name = "safetensors" },
+]
+
+[package.optional-dependencies]
+app = [
+    { name = "accelerate" },
+    { name = "fastapi" },
+    { name = "jax", version = "0.6.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
+    { name = "jax", version = "0.10.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
+    { name = "lightgbm" },
+    { name = "openpyxl" },
+    { name = "pandas" },
+    { name = "peft" },
+    { name = "pyarrow" },
+    { name = "pydantic" },
+    { name = "pydantic-settings" },
+    { name = "python-multipart" },
+    { name = "reportlab" },
+    { name = "scikit-learn" },
+    { name = "sse-starlette" },
+    { name = "statsmodels" },
+    { name = "torch" },
+    { name = "transformers" },
+    { name = "uvicorn", extra = ["standard"] },
+    { name = "xlrd" },
+]
+app-dev = [
+    { name = "black" },
+    { name = "httpx" },
+    { name = "pytest" },
+    { name = "pytest-asyncio" },
+    { name = "pytest-cov" },
+    { name = "ruff" },
+]
+connectors = [
+    { name = "keyring" },
+    { name = "psycopg", extra = ["binary"] },
+    { name = "pymssql", marker = "sys_platform != 'win32'" },
+    { name = "pymysql" },
+    { name = "pyodbc", marker = "sys_platform == 'win32'" },
+    { name = "sqlalchemy" },
+]
+cuda = [
+    { name = "torch" },
+]
+flax = [
+    { name = "einshape" },
+    { name = "flax", version = "0.10.7", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
+    { name = "flax", version = "0.12.7", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
+    { name = "jax", version = "0.6.2", source = { registry = "https://pypi.org/simple" }, extra = ["cuda"], marker = "python_full_version < '3.11'" },
+    { name = "jax", version = "0.10.0", source = { registry = "https://pypi.org/simple" }, extra = ["cuda"], marker = "python_full_version >= '3.11'" },
+    { name = "jaxtyping", version = "0.3.7", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
+    { name = "jaxtyping", version = "0.3.9", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
+    { name = "optax" },
+    { name = "orbax-checkpoint" },
+]
+torch = [
+    { name = "torch" },
+]
+xreg = [
+    { name = "jax", version = "0.6.2", source = { registry = "https://pypi.org/simple" }, extra = ["cuda"], marker = "python_full_version < '3.11'" },
+    { name = "jax", version = "0.10.0", source = { registry = "https://pypi.org/simple" }, extra = ["cuda"], marker = "python_full_version >= '3.11'" },
+    { name = "scikit-learn" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "accelerate", marker = "extra == 'app'", specifier = ">=0.29.0" },
+    { name = "black", marker = "extra == 'app-dev'", specifier = ">=24.0.0" },
+    { name = "einshape", marker = "extra == 'flax'" },
+    { name = "fastapi", marker = "extra == 'app'", specifier = ">=0.110.0" },
+    { name = "flax", marker = "extra == 'flax'" },
+    { name = "httpx", marker = "extra == 'app-dev'", specifier = ">=0.27.0" },
+    { name = "huggingface-hub", extras = ["cli"], specifier = ">=0.23.0" },
+    { name = "jax", extras = ["cpu"], marker = "extra == 'app'", specifier = ">=0.4.23" },
+    { name = "jax", extras = ["cuda"], marker = "extra == 'flax'" },
+    { name = "jax", extras = ["cuda"], marker = "extra == 'xreg'" },
+    { name = "jaxtyping", marker = "extra == 'flax'" },
+    { name = "keyring", marker = "extra == 'connectors'", specifier = ">=25" },
+    { name = "lightgbm", marker = "extra == 'app'", specifier = ">=4.0.0" },
+    { name = "numpy", specifier = ">=1.26.4" },
+    { name = "openpyxl", marker = "extra == 'app'", specifier = ">=3.1.0" },
+    { name = "optax", marker = "extra == 'flax'" },
+    { name = "orbax-checkpoint", marker = "extra == 'flax'" },
+    { name = "pandas", marker = "extra == 'app'", specifier = ">=2.1.0" },
+    { name = "peft", marker = "extra == 'app'", specifier = ">=0.10.0" },
+    { name = "psycopg", extras = ["binary"], marker = "extra == 'connectors'", specifier = ">=3.2" },
+    { name = "pyarrow", marker = "extra == 'app'", specifier = ">=17.0.0" },
+    { name = "pydantic", marker = "extra == 'app'", specifier = ">=2.6.0" },
+    { name = "pydantic-settings", marker = "extra == 'app'", specifier = ">=2.2.0" },
+    { name = "pymssql", marker = "sys_platform != 'win32' and extra == 'connectors'", specifier = ">=2.3" },
+    { name = "pymysql", marker = "extra == 'connectors'", specifier = ">=1.1" },
+    { name = "pyodbc", marker = "sys_platform == 'win32' and extra == 'connectors'", specifier = ">=5.1" },
+    { name = "pytest", marker = "extra == 'app-dev'", specifier = ">=8.0.0" },
+    { name = "pytest-asyncio", marker = "extra == 'app-dev'", specifier = ">=0.23.0" },
+    { name = "pytest-cov", marker = "extra == 'app-dev'", specifier = ">=4.1.0" },
+    { name = "python-multipart", marker = "extra == 'app'", specifier = ">=0.0.9" },
+    { name = "reportlab", marker = "extra == 'app'", specifier = ">=4.0.0" },
+    { name = "ruff", marker = "extra == 'app-dev'", specifier = ">=0.3.0" },
+    { name = "safetensors", specifier = ">=0.5.3" },
+    { name = "scikit-learn", marker = "extra == 'app'", specifier = ">=1.3.0" },
+    { name = "scikit-learn", marker = "extra == 'xreg'" },
+    { name = "sqlalchemy", marker = "extra == 'connectors'", specifier = ">=2.0,<3" },
+    { name = "sse-starlette", marker = "extra == 'app'", specifier = ">=2.0.0" },
+    { name = "statsmodels", marker = "extra == 'app'", specifier = ">=0.14.0" },
+    { name = "torch", marker = "extra == 'app'", specifier = ">=2.0.0" },
+    { name = "torch", marker = "extra == 'cuda'", specifier = ">=2.7.0", index = "https://download.pytorch.org/whl/cu128", conflict = { package = "tempolith", extra = "cuda" } },
+    { name = "torch", marker = "extra == 'torch'", specifier = ">=2.0.0" },
+    { name = "transformers", marker = "extra == 'app'", specifier = ">=4.40.0" },
+    { name = "uvicorn", extras = ["standard"], marker = "extra == 'app'", specifier = ">=0.27.0" },
+    { name = "xlrd", marker = "extra == 'app'", specifier = ">=2.0.1" },
+]
+provides-extras = ["torch", "flax", "xreg", "app", "connectors", "app-dev", "cuda"]
 
 [[package]]
 name = "tensorstore"
